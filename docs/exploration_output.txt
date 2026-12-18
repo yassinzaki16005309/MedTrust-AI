@@ -1,0 +1,87 @@
+raw columns: ['Image Index', 'Finding Labels', 'Follow-up #', 'Patient ID', 'Patient Age', 'Patient Sex', 'View Position', 'OriginalImage[Width', 'Height]', 'OriginalImagePixelSpacing[x', 'y]']
+
+rows: 112120 | unique images: 112120 | unique patients: 30805
+
+== List consistency ==
+images in both lists: 0
+listed but missing from CSV: 0
+in CSV but in neither list: 0
+
+== Patient leakage check (official lists) ==
+patients in train_val: 28008 | in test: 2797 | overlap: 0
+
+== Missing values ==
+image         0
+labels        0
+followup      0
+patient_id    0
+age           0
+sex           0
+view          0
+w             0
+h             0
+px_x          0
+px_y          0
+split         0
+dtype: int64
+
+== Every distinct label token (exact) ==
+labels
+No Finding            60361
+Infiltration          19894
+Effusion              13317
+Atelectasis           11559
+Nodule                 6331
+Mass                   5782
+Pneumothorax           5302
+Consolidation          4667
+Pleural_Thickening     3385
+Cardiomegaly           2776
+Emphysema              2516
+Edema                  2303
+Fibrosis               1686
+Pneumonia              1431
+Hernia                  227
+Name: count, dtype: int64
+
+== Positives and prevalence per split ==
+          Effusion        Atelectasis        Cardiomegaly       
+               sum   mean         sum   mean          sum   mean
+split                                                           
+test          4658  0.182        3279  0.128         1069  0.042
+train_val     8659  0.100        8280  0.096         1707  0.020
+
+== View position per split ==
+view          AP     PA
+split                  
+test       14500  11096
+train_val  30310  56214
+
+== Prevalence by view position (shortcut check) ==
+      Effusion  Atelectasis  Cardiomegaly
+view                                     
+AP       0.150        0.130         0.027
+PA       0.098        0.085         0.023
+
+== Images per patient ==
+count    30805.000000
+mean         3.639669
+std          7.266734
+min          1.000000
+25%          1.000000
+50%          1.000000
+75%          3.000000
+max        184.000000
+dtype: float64
+
+== Age ==
+count    112120.000000
+mean         46.626365
+std          16.602680
+min           0.000000
+25%          34.000000
+50%          49.000000
+75%          59.000000
+max          95.000000
+Name: age, dtype: float64
+age > 100: 0

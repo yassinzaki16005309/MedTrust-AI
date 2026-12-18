@@ -1,0 +1,30 @@
+# MedTrust AI - experiment configuration
+seed: 42
+findings: [Effusion, Atelectasis, Cardiomegaly]   # NIH name for pleural effusion is "Effusion"
+
+data:
+  root: data/nih
+  splits_csv: data/splits.csv
+  cache_path: data/cache_256.npy
+  cache_index: data/cache_index.csv
+  cache_size: 256        # images pre-resized once, stored as uint8
+  image_size: 224        # crop fed to the network
+
+splits:
+  seed: 42
+  fractions: {train: 0.70, val: 0.10, cal: 0.10, test_iid: 0.10}
+
+model:
+  arch: densenet121
+  pretrained: imagenet
+  block_drop: 0.1        # dropout inside each dense layer (also the MC-Dropout source)
+  head_drop: 0.3         # dropout before the final linear layer
+  # NOTE: these two rates are an untuned prior choice, not an optimized result.
+
+train:
+  epochs: 4
+  batch_size: 64
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  amp: true              # mixed precision (GPU only)
+  num_workers: 8         # set to 0 for a quick CPU test on Windows

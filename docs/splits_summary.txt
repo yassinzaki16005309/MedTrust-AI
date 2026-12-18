@@ -1,0 +1,9 @@
+Split seed: 42
+
+            images  patients  AP_share  Effusion_pos  Effusion_prev  Atelectasis_pos  Atelectasis_prev  Cardiomegaly_pos  Cardiomegaly_prev
+split                                                                                                                                      
+train        60489     19606     0.352          6196          0.102             5733             0.095              1203              0.020
+val           8689      2800     0.344           840          0.097              802             0.092               169              0.019
+cal           8613      2801     0.338           835          0.097              860             0.100               154              0.018
+test_iid      8733      2801     0.355           788          0.090              885             0.101               181              0.021
+test_shift   25596      2797     0.566          4658          0.182             3279             0.128              1069              0.042

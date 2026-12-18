@@ -1,0 +1,43 @@
+# Decision Log
+
+## D1 (2026-12-18) - Dataset: NIH ChestX-ray14 (replaces CheXpert)
+- CheXpert registration required personal information I chose not to provide.
+- NIH ChestX-ray14: no registration. Attribution required (NIH download link, CVPR 2017 paper, NIH Clinical Center).
+- Files used: Data_Entry_2017_v2020.csv, train_val_list.txt, test_list.txt.
+
+## D2 (2026-12-18) - Labels
+- NIH labels are binary and NLP-mined from reports. There is no "uncertain" class, so no uncertain-label policy.
+- Label noise is a stated limitation: "calibrated" means calibrated to the labeler, not to ground truth.
+- Matching is on whole pipe-separated tokens. NIH's name for pleural effusion is "Effusion".
+
+## D3 (2026-12-18) - Optional extra
+- 5-seed DenseNet121 deep ensemble instead of a ResNet50 comparison (seed variance + strongest uncertainty baseline).
+
+## D4 (2026-12-18) - Exploration findings (from docs/exploration_output.txt)
+- 112,120 images, 30,805 patients, no missing values. Official lists share no images and no patients.
+- Images per patient: median 1, max 184 -> patient-level splits and patient-level bootstrap are required.
+- Official test differs from train_val: Effusion 18.2% vs 10.0%, Atelectasis 12.8% vs 9.6%,
+  Cardiomegaly 4.2% vs 2.0%, AP share 57% vs 35%.
+- AP vs PA prevalence differs (e.g. Effusion 15.0% vs 9.8%) -> shortcut risk; report results by view.
+
+## D5 (2026-12-18) - Splits
+- train_val_list split BY PATIENT (seed 42), stratified on "patient has any Cardiomegaly":
+  train 70% / val 10% (early stopping) / cal 10% (temperature, abstention thresholds) / test_iid 10%.
+- Official test_list kept whole as test_shift (natural distribution shift in base rates and view mix).
+- Why: calibrating on train-like data and testing on the official test mixes model unreliability with
+  base-rate change. test_iid gives a clean in-distribution comparison; test_shift gives a real shift.
+- Cost: about 10% less training data than an 80/10/10 split.
+- Final test sets (test_iid, test_shift) are evaluated once, after the protocol is frozen.
+
+## Open
+- Whether to use Google's 810-image radiologist-labeled test subset (requires a form).
+- Optional external set: Indiana University / Open-i.
+
+## D6 (2026-12-18) - Model and training design
+- DenseNet121 (ImageNet init), dropout 0.1 inside dense layers + 0.3 before the linear head. Rates are an
+  untuned prior; changing them later is an ablation, not a quiet tweak.
+- Loss: plain BCE-with-logits. NO class weights / pos_weight: re-weighting distorts predicted probabilities,
+  which is exactly what we study. Rare Cardiomegaly is handled by reporting AUPRC and per-finding metrics.
+- Augmentation: random 224 crop of the cached 256 image only. NO horizontal flip (heart is on the left).
+- Images are decoded once into a uint8 .npy cache (256 px), because PNG decoding would bottleneck the GPU.
+- Checkpoint selection: best mean val AUROC. Test sets are never used for any choice.

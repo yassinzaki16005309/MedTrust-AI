@@ -1,0 +1,10 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+pyyaml
+tqdm
+pillow
+pytest
+# torch/torchvision installed separately (CPU build locally, CUDA build on the GPU instance).
+# Exact versions get pinned after the first GPU session.

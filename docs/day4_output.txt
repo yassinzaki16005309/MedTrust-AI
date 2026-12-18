@@ -1,0 +1,68 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261218232505
+Username: DESKTOP-4QRPF7K\amrya
+RunAs User: DESKTOP-4QRPF7K\amrya
+Configuration Name: 
+Machine: DESKTOP-4QRPF7K (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File scripts\day4.ps1
+Process ID: 9152
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+=== Install PyTorch (CPU build) ===
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 10.2 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 7.7 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 6.6 MB/s  0:00:00
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp313-cp313-win_amd64.whl (15 kB)
+Installing collected packages: mpmath, typing-extensions, sympy, setuptools,
+ pillow, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision
+Successfully installed MarkupSafe-3.0.3 filelock-4.6.1 fsspec-2026.9.0 jinja
+2-3.1.6 mpmath-1.3.0 networkx-3.7 pillow-13.0.0 setuptools-78.1.0 sympy-1.14
+.0 torch-2.16.0+cpu torchvision-0.29.2+cpu typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+=== Install other requirements ===
+Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+Downloading scipy-1.18.1-cp313-cp313-win_amd64.whl (36.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 5.5 MB/s  0:00:06
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Installing collected packages: tqdm, threadpoolctl, scipy, pyyaml, pyparsing
+, narwhals, kiwisolver, fonttools, cycler, contourpy, cloudpickle, matplotli
+b, joblib, scikit-learn
+Successfully installed cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 fontt
+ools-4.69.1 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 narwhals-2.31.0
+pyparsing-3.3.4 pyyaml-6.0.5 scikit-learn-1.10.0 scipy-1.18.1 threadpoolctl-
+3.8.0 tqdm-4.70.2
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+=== Create patient-level splits ===
+
+
+=== Unit tests ===
+
+
+=== Overfit smoke test (a few minutes) ===
+
+
+ALL STEPS PASSED. Send me docs\day4_output.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261218233718
+**********************
