@@ -93,3 +93,38 @@ These are not hypothesis tests and are labelled exploratory wherever reported.
   600-image subset of the test_iid corruption subset (seed 0), plus the share of map mass in the outer
   20 px border as a crude screen for attention to burned-in text markers. No claim of localisation
   accuracy is made (NIH bounding boxes are not used).
+
+## Addendum A: deep-ensemble follow-up (pre-registered 2026-12-21)
+**Status, stated plainly:** written AFTER all per-seed test results (H1-H4, E1, E2) had been seen.
+No ensemble-level metric had been computed. Committed and pushed to GitHub before running
+`scripts/ensemble.py` (only a row-alignment check of the three seeds' files, which is metadata, was run before).
+
+**Motivation.** MC Dropout lost to plain confidence. The usual stronger uncertainty baseline is a deep ensemble;
+seeds 0-2 already exist on the clean splits, so this costs no GPU time.
+
+**Definitions.**
+- Members: seeds 0, 1, 2 (deterministic pass). Ensemble probability = mean of the members' probabilities;
+  ensemble logit z = logit of that mean.
+- T, the F1 decision threshold and abstention thresholds of the ensemble are fitted on cal only (as in section 3).
+  Errors are defined from the ensemble's own predictions.
+- Ensemble uncertainty scores: conf = 1 - max(p, 1-p) of the ensemble probability; MI = entropy of the ensemble
+  probability minus the mean entropy of the members (member disagreement); VAR = variance of member probabilities.
+  (Entropy of the ensemble probability ranks identically to conf, so it is not tested.)
+- Splits: test_iid (primary) and test_shift, all views. Patient-level paired bootstrap, B = 1000, seed 0.
+
+**Confirmatory hypotheses.**
+- A1: within the ensemble, MI detects errors better than conf (higher error-detection AUROC) and gives a lower
+  AURC. Supported if the paired CI excludes 0 in the predicted direction for at least 2 of 3 findings.
+- A2: the ensemble gives lower AURC (abstaining by conf) than the single seed-0 model, compared on the same
+  resampled patients. Same 2-of-3 criterion. Secondary, reported but not confirmatory: AUROC, ECE and Brier after T.
+
+**Descriptive only.** Ensemble MI vs seed-0 MC-Dropout MI error detection (different predictors, so different
+error sets; not a paired test).
+
+**Caveats fixed in advance.**
+- Low diversity: members share the ImageNet-pretrained start and the same data splits, so this ensemble is weaker
+  than ensembles of independently initialised networks. A negative A1 only partly answers "you did not try ensembles".
+- M = 3: member disagreement is estimated from 3 samples (MC Dropout used 20).
+- No corruption evaluation: seeds 1-2 have no corruption exports, so the ensemble is not tested where ensembles are
+  claimed to help most.
+- Conclusions rest on consistency across findings and splits, not on single intervals.
