@@ -58,7 +58,7 @@
 - Exports (cal, test_iid, test_shift + 12 corruptions on 4002 test_iid images, K = 20) copied to the PC;
   size verified byte-for-byte (47,118,008 bytes).
 - Analysis code (src/analysis, scripts/analyze.py) was written and tested on synthetic logits only,
-  after the protocol commit 9057824. See protocol.md "Deviations and clarifications" C1-C4.
+  after the protocol commit c7f504f. See protocol.md "Deviations and clarifications" C1-C4.
 
 ## D9 (2026-12-21) - Confirmatory results (3 seeds) and post-hoc follow-ups
 - test_iid: H1 not supported (ECE drop n.s. in 8 of 9 finding-seed cells); H2 rejected (MI detects errors

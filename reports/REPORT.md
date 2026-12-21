@@ -2,8 +2,8 @@
 
 *Research report, 21 December 2026. All numbers come from committed result files in this repository
 (`reports/seed*/`, `reports/seeds_summary/`, `reports/gradcam/`). The evaluation protocol
-(`docs/protocol.md`) was committed (git `9057824`) before any test-set metric was computed; later
-clarifications (C1-C4, git `2e97d21`) were also committed before any test metric existed.
+(`docs/protocol.md`) was committed (git `c7f504f`) before any test-set metric was computed; later
+clarifications (C1-C4, git `098439b`) were also committed before any test metric existed.
 Post-hoc analyses are labelled **exploratory**.*
 
 ---
