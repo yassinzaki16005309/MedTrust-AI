@@ -22,9 +22,9 @@ improve its reliability:
    for Effusion and Atelectasis in 3 of 3 seeds and grew under distribution shift.
 3. **Selective prediction** (abstaining on the least certain cases) worked well with plain
    confidence; using MI instead gave a higher error at the same coverage.
-4. Under **controlled image corruptions**, accuracy fell as expected (Gaussian noise reduced
-   Cardiomegaly AUROC to about chance), but MC-Dropout uncertainty usually did **not** rise to warn
-   about it.
+4. Under **controlled image corruptions**, accuracy fell as expected (strong Gaussian noise reduced
+   Cardiomegaly AUROC to chance, 0.505), but MC-Dropout uncertainty usually did **not** rise to warn
+   about it, and it ranked errors worse than confidence under almost every corruption.
 
 The headline is a **negative result**: in this setting, MC Dropout did not add useful uncertainty
 information beyond the network's own confidence.
@@ -176,22 +176,36 @@ with confidence-based abstention, the error rate falls steeply as coverage is re
 
 ### 4.5 H4 - corruptions (seed 0): partly supported
 
-Values below are read from `seed0/corruptions.png` (approximate); exact values with 95% CIs are in
-`seed0/metrics_corruptions.csv`.
+4,002 test_iid images, each shown clean and under 12 corruptions; 95% patient-bootstrap intervals (B = 200).
+Full table: `seed0/metrics_corruptions.csv`; figure: `seed0/corruptions.png`.
 
-- **AUROC falls with severity for every corruption and finding** (supported). Gaussian noise is by far
-  the most damaging: at sigma = 40, Cardiomegaly falls from about 0.92 to about 0.50 (chance),
-  Effusion from about 0.87 to about 0.58. Blur mainly hurts Atelectasis (about 0.80 -> 0.72); contrast
+| AUROC | clean | brightness 3 | contrast 3 | noise 1 | noise 2 | noise 3 | blur 3 |
+|---|---|---|---|---|---|---|---|
+| Effusion | 0.873 | 0.824 | 0.860 | 0.818 | 0.741 | 0.583 | 0.842 |
+| Atelectasis | 0.802 | 0.778 | 0.780 | 0.690 | 0.652 | 0.620 | 0.722 |
+| Cardiomegaly | 0.919 | 0.894 | 0.904 | 0.849 | 0.650 | 0.505 [0.412, 0.584] | 0.862 |
+
+- **AUROC falls with severity for every corruption and finding** (supported). Gaussian noise is by far the
+  most damaging: at sigma = 40 Cardiomegaly is at chance. Blur mainly hurts Atelectasis; contrast
   reduction has small effects.
-- **ECE does not rise consistently** (partly supported): it rises sharply for Effusion under brightness
-  (about 0.02 -> 0.09) and noise (to about 0.28), but elsewhere changes are small and non-monotonic.
-- **Mean MI rises clearly only for Effusion under brightness and noise** (mostly not supported). For
-  Cardiomegaly, mean MI barely changes under noise while AUROC collapses to chance, and it **falls** under
-  contrast reduction and blur. MC-Dropout uncertainty therefore did not reliably signal that the inputs had
-  become unreliable.
-
-Error-detection performance under corruption (also pre-registered as a reported quantity) is in the CSV
-but has not yet been analysed in this report.
+- **ECE does not rise consistently** (partly supported). It rises strongly for Effusion under brightness
+  (0.021 -> 0.093) and noise (to 0.278), and under noise for the other findings, but is flat or lower than
+  clean under contrast and blur.
+- **Mean MI rises only in some conditions** (mostly not supported). It rises for Effusion under brightness
+  (0.004 -> 0.008) and noise (to 0.017). For Atelectasis it first **drops** under noise (0.005 -> 0.001 at
+  sigma = 10) while AUROC falls from 0.80 to 0.69; for Cardiomegaly it stays near 0.001-0.002 while AUROC
+  falls to chance.
+- **MI ranks errors worse than confidence under almost every corruption.** Example, Effusion under
+  brightness 3: error-detection AUROC 0.908 with confidence vs 0.663 with MI - mean MI rose, but not on
+  the cases that were wrong. The single exception is Cardiomegaly at the strongest noise
+  (MI 0.579 vs confidence 0.505), where the confidence baseline has itself collapsed (see next point);
+  these two intervals overlap and were not compared with a paired test.
+- **Degenerate operating point under strong noise.** For Atelectasis (all noise levels) and Cardiomegaly
+  (noise 3), the error-detection AUROC of confidence equals the classification AUROC exactly. This happens
+  when the model assigns every image to the same side of the decision threshold, so that "errors" are simply
+  the positive cases. Under heavy noise the model in effect stops predicting the finding at all. Because
+  probabilities are then pushed towards 0, the sigmoid saturates and MI (computed on probabilities) shrinks,
+  which is a plausible mechanical reason why MI fell instead of rising.
 
 ### 4.6 Exploratory E1 - does the model track base rates? (post-hoc)
 
@@ -253,6 +267,10 @@ pre-registered experiment, not as tuning on the present test sets.
 - Seed 2's Cardiomegaly threshold differed markedly from the other seeds (-0.28 vs about -0.8 to -1.2 in logit),
   so error rates are not exactly comparable across seeds.
 - Grad-CAM analysis covers 36 images and is qualitative.
+- Percentile bootstrap intervals for ECE are biased upwards (resampling adds noise, and ECE is a positively
+  biased estimator); in a few corruption cells the point estimate even lies below its interval. ECE intervals
+  should be read as rough; the H1 conclusions rest on paired differences, where this bias partly cancels.
+- Corruption results are from one seed and use unpaired intervals for the MI-vs-confidence comparison.
 
 ## 7. Reproducibility
 
