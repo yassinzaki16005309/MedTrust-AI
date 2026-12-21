@@ -164,16 +164,17 @@ def main(export_dir, out, B=1000, B_corr=200, seed=0):
 
     # corruptions: compare with the clean version of the SAME images
     crow = []
+    has_corr = (Path(export_dir) / "test_iid__brightness1.npz").exists()
+    if not has_corr:
+        print("No corruption exports in this folder (expected for extra seeds): skipping corruption analysis.")
     corr_keep = PRIMARY + ["auroc_mcmean", "ed_auroc_conf", "ed_auroc_mi", "ed_auroc_entropy", "aurc_conf", "aurc_mi",
                            "mean_unc_conf", "mean_unc_mi", "mean_unc_entropy"]
     clean_full = load(export_dir, "test_iid__clean")
-    for kind, level in CONDITIONS:
+    for kind, level in (CONDITIONS if has_corr else []):
         name = condition_name(kind, level)
         d = load(export_dir, "test_iid__clean" if kind == "clean" else f"test_iid__{name}")
         if kind == "clean":                                    # restrict to the corruption subset
-            ref = load(export_dir, "test_iid__brightness1") if (Path(export_dir) / "test_iid__brightness1.npz").exists() else None
-            if ref is None:
-                continue
+            ref = load(export_dir, "test_iid__brightness1")
             d = subset(clean_full, np.isin(clean_full["image"], ref["image"]))
         evaluate(d, findings, fits, B_corr, seed, {"condition": name}, crow, keep=corr_keep)
     cdf = pd.DataFrame(crow)

@@ -53,3 +53,15 @@ def test_end_to_end_on_fake_exports(tmp_path):
     assert (au["diff"].abs() < 1e-12).all()                     # T cannot change AUROC
     c = pd.read_csv(out / "metrics_corruptions.csv")
     assert set(c.condition) == {condition_name(k, l) for k, l in CONDITIONS}
+
+
+def test_runs_without_corruption_exports(tmp_path):
+    """Extra seeds are exported with --no-corruptions; analysis must still finish."""
+    rng = np.random.default_rng(1)
+    exp = tmp_path / "exp"; exp.mkdir()
+    for name, n in [("cal", 600), ("test_iid", 600), ("test_shift", 600)]:
+        np.savez(exp / f"{name}__clean.npz", **fake(rng, n, name))
+    out = tmp_path / "out"
+    analyze.main(exp, out, B=5, B_corr=5, seed=0)
+    assert (out / "paired_tests.csv").exists() and (out / "metrics_clean.csv").exists()
+    assert not (out / "corruptions.png").exists()

@@ -1,0 +1,46 @@
+{
+  "ckpt": "experiments/baseline/seed2/best.pt",
+  "epoch": 1,
+  "val_auroc_mean": 0.8692271595063884,
+  "k": 20,
+  "corrupt_n": 4000,
+  "config": {
+    "seed": 2,
+    "findings": [
+      "Effusion",
+      "Atelectasis",
+      "Cardiomegaly"
+    ],
+    "data": {
+      "root": "data/nih",
+      "splits_csv": "data/splits.csv",
+      "cache_path": "data/cache_256.npy",
+      "cache_index": "data/cache_index.csv",
+      "cache_size": 256,
+      "image_size": 224
+    },
+    "splits": {
+      "seed": 42,
+      "fractions": {
+        "train": 0.7,
+        "val": 0.1,
+        "cal": 0.1,
+        "test_iid": 0.1
+      }
+    },
+    "model": {
+      "arch": "densenet121",
+      "pretrained": "imagenet",
+      "block_drop": 0.1,
+      "head_drop": 0.3
+    },
+    "train": {
+      "epochs": 4,
+      "batch_size": 64,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "amp": true,
+      "num_workers": 8
+    }
+  }
+}

@@ -1,0 +1,46 @@
+device: cuda | out: experiments/baseline/seed2
+epoch 0 step 0/945 loss 0.7098
+epoch 0 step 100/945 loss 0.2250
+epoch 0 step 200/945 loss 0.2497
+epoch 0 step 300/945 loss 0.1769
+epoch 0 step 400/945 loss 0.3104
+epoch 0 step 500/945 loss 0.2125
+epoch 0 step 600/945 loss 0.2410
+epoch 0 step 700/945 loss 0.2156
+epoch 0 step 800/945 loss 0.1380
+epoch 0 step 900/945 loss 0.1236
+{"epoch": 0, "train_loss": 0.2083, "val_loss": 0.1884, "val_auroc_Effusion": 0.8829, "val_auroc_Atelectasis": 0.7919, "val_auroc_Cardiomegaly": 0.8873, "val_auroc_mean": 0.854, "train_img_per_sec": 568.8686, "lr": 0.0001}
+epoch 1 step 0/945 loss 0.1519
+epoch 1 step 100/945 loss 0.1730
+epoch 1 step 200/945 loss 0.1672
+epoch 1 step 300/945 loss 0.1560
+epoch 1 step 400/945 loss 0.2164
+epoch 1 step 500/945 loss 0.1704
+epoch 1 step 600/945 loss 0.1487
+epoch 1 step 700/945 loss 0.1641
+epoch 1 step 800/945 loss 0.1474
+epoch 1 step 900/945 loss 0.2380
+{"epoch": 1, "train_loss": 0.1807, "val_loss": 0.183, "val_auroc_Effusion": 0.8875, "val_auroc_Atelectasis": 0.8103, "val_auroc_Cardiomegaly": 0.9098, "val_auroc_mean": 0.8692, "train_img_per_sec": 602.2307, "lr": 0.0001}
+epoch 2 step 0/945 loss 0.1656
+epoch 2 step 100/945 loss 0.1648
+epoch 2 step 200/945 loss 0.1696
+epoch 2 step 300/945 loss 0.1499
+epoch 2 step 400/945 loss 0.1419
+epoch 2 step 500/945 loss 0.1211
+epoch 2 step 600/945 loss 0.2148
+epoch 2 step 700/945 loss 0.1501
+epoch 2 step 800/945 loss 0.1853
+epoch 2 step 900/945 loss 0.1854
+{"epoch": 2, "train_loss": 0.1706, "val_loss": 0.1796, "val_auroc_Effusion": 0.8903, "val_auroc_Atelectasis": 0.8129, "val_auroc_Cardiomegaly": 0.9013, "val_auroc_mean": 0.8682, "train_img_per_sec": 588.0819, "lr": 0.0}
+epoch 3 step 0/945 loss 0.1368
+epoch 3 step 100/945 loss 0.1215
+epoch 3 step 200/945 loss 0.1301
+epoch 3 step 300/945 loss 0.1514
+epoch 3 step 400/945 loss 0.1214
+epoch 3 step 500/945 loss 0.1450
+epoch 3 step 600/945 loss 0.1112
+epoch 3 step 700/945 loss 0.1772
+epoch 3 step 800/945 loss 0.1525
+epoch 3 step 900/945 loss 0.1306
+{"epoch": 3, "train_loss": 0.1629, "val_loss": 0.1806, "val_auroc_Effusion": 0.8905, "val_auroc_Atelectasis": 0.8144, "val_auroc_Cardiomegaly": 0.8982, "val_auroc_mean": 0.8677, "train_img_per_sec": 599.5239, "lr": 0.0}
+best val mean AUROC: 0.8692
