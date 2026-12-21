@@ -70,5 +70,16 @@ Per finding, with p = sigmoid(z / T) the predicted probability of the positive c
   (AP 57% vs 35%). Results are also stratified by AP vs PA view. Calibration differences are
   interpreted with the base-rate change in mind (a prior shift alone can raise ECE).
 
-## Deviations
-(none yet)
+## Deviations and clarifications
+Logged 2026-12-21 BEFORE any test-set metric was computed (the analysis code was only run on synthetic data):
+- C1 (addition, exploratory): a fifth uncertainty score, `margin = -|z - thr|` (distance of the logit to the
+  F1 decision threshold). Reason: with imbalanced classes the F1 threshold is far from 0.5, so
+  1 - max(p, 1-p) can be a poor error detector by construction, which would make "MI beats conf"
+  an unfair comparison. H2/H3 remain defined against `conf` as pre-registered; `margin` is reported as a
+  stronger exploratory baseline, and MI is also compared to it.
+- C2 (clarification): uncertainty scores (conf, entropy, MI, VAR) are computed from UN-scaled logits.
+  T affects only the calibration metrics (Brier, ECE) and cannot change any ranking.
+- C3 (clarification): per-view (AP/PA) results are exploratory. Corruption results use B = 200
+  bootstrap replicates (instead of 1000) for speed; clean-data results use B = 1000.
+- C4 (clarification): the clean reference for the corruption experiment is the clean version of the SAME
+  ~4000 test_iid images. Extra seeds (1, 2) are exported on clean splits only, to measure seed-to-seed spread.

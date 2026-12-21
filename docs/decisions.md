@@ -51,3 +51,11 @@
   (temperature scaling, ECE, uncertainty, risk-coverage, bootstrap) runs free on a laptop CPU.
 - Corruption severities are frozen in docs/protocol.md before any result exists.
 - Observation: some images carry burned-in markers (e.g. "AP PORTABLE"): shortcut risk for Grad-CAM/analysis.
+
+## D8 (2026-12-21) - Seed 0 baseline and analysis plan
+- Baseline seed 0, 4 epochs: best mean val AUROC 0.8707 (Effusion 0.892, Atelectasis 0.815, Cardiomegaly 0.905).
+  Best epoch = 3 (epochs 2 and 3 are within 0.0002; the curve has flattened).
+- Exports (cal, test_iid, test_shift + 12 corruptions on 4002 test_iid images, K = 20) copied to the PC;
+  size verified byte-for-byte (47,118,008 bytes).
+- Analysis code (src/analysis, scripts/analyze.py) was written and tested on synthetic logits only,
+  after the protocol commit 9057824. See protocol.md "Deviations and clarifications" C1-C4.
