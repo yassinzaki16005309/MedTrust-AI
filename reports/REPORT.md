@@ -48,8 +48,9 @@ hypotheses (from `docs/protocol.md`, fixed in advance):
 
 ## 2. Data
 
-- **NIH ChestX-ray14** (Wang et al., 2017): 112,120 frontal radiographs of 30,805 patients from the
-  NIH Clinical Center. Labels are mined from radiology reports by NLP, so they are **noisy**; "calibrated"
+- **NIH ChestX-ray14**: 112,120 frontal radiographs of 30,805 patients from the NIH Clinical Center
+  (counts from the released metadata file). It extends the 8-label ChestX-ray8 database described by
+  Wang et al. (2017), which reported 108,948 images of 32,717 patients. Labels are mined from radiology reports by NLP, so they are **noisy**; "calibrated"
   here means calibrated to these labels, not to ground truth. The dataset needs no registration;
   CheXpert was rejected because its registration required personal information the author did not
   want to share (decision D1).
@@ -203,9 +204,15 @@ Full table: `seed0/metrics_corruptions.csv`; figure: `seed0/corruptions.png`.
 - **Degenerate operating point under strong noise.** For Atelectasis (all noise levels) and Cardiomegaly
   (noise 3), the error-detection AUROC of confidence equals the classification AUROC exactly. This happens
   when the model assigns every image to the same side of the decision threshold, so that "errors" are simply
-  the positive cases. Under heavy noise the model in effect stops predicting the finding at all. Because
+  the positive cases. A direct check confirms it: the share of images predicted positive is 0.000 for
+  Atelectasis at every noise level and for Cardiomegaly at sigma = 40 (vs 0.137 and 0.023 under mild
+  brightness). Under heavy noise the model in effect stops predicting these findings at all. Because
   probabilities are then pushed towards 0, the sigmoid saturates and MI (computed on probabilities) shrinks,
   which is a plausible mechanical reason why MI fell instead of rising.
+- **Effusion fails in the opposite direction.** At sigma = 40 the model predicts Effusion for 63% of images
+  (true rate about 9%; 2% at sigma = 20). This flip explains the very high ECE (0.278) and means the
+  confidence-based error-detection score of 0.900 in that cell reflects an unusual operating point, not
+  a reliable warning signal. Strong noise thus pushes different findings to opposite extremes.
 
 ### 4.6 Exploratory E1 - does the model track base rates? (post-hoc)
 
@@ -282,13 +289,16 @@ exploratory: `scripts/base_rate_check.py`, `scripts/gradcam_cases.py`. Decisions
 
 ## References
 
+*All references checked against the published versions on 21 December 2026.*
+
+
 - Gal, Y. and Ghahramani, Z. (2016). Dropout as a Bayesian approximation: representing model uncertainty in deep learning. ICML.
 - Geifman, Y. and El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS.
 - Guo, C., Pleiss, G., Sun, Y. and Weinberger, K. Q. (2017). On calibration of modern neural networks. ICML.
 - Hendrycks, D. and Dietterich, T. (2019). Benchmarking neural network robustness to common corruptions and perturbations. ICLR.
 - Houlsby, N., Huszar, F., Ghahramani, Z. and Lengyel, M. (2011). Bayesian active learning for classification and preference learning. arXiv:1112.5745.
 - Huang, G., Liu, Z., van der Maaten, L. and Weinberger, K. Q. (2017). Densely connected convolutional networks. CVPR.
-- Selvaraju, R. R. et al. (2017). Grad-CAM: visual explanations from deep networks via gradient-based localization. ICCV.
+- Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D. and Batra, D. (2017). Grad-CAM: visual explanations from deep networks via gradient-based localization. ICCV (extended version: IJCV, 2019).
 - Wang, X., Peng, Y., Lu, L., Lu, Z., Bagheri, M. and Summers, R. M. (2017). ChestX-ray8: hospital-scale chest X-ray database and benchmarks on weakly-supervised classification and localization of common thorax diseases. CVPR.
 
 *Data: NIH Clinical Center, ChestX-ray14 (https://nihcc.app.box.com/v/ChestXray-NIHCC).*
