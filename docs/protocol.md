@@ -83,3 +83,13 @@ Logged 2026-12-21 BEFORE any test-set metric was computed (the analysis code was
   bootstrap replicates (instead of 1000) for speed; clean-data results use B = 1000.
 - C4 (clarification): the clean reference for the corruption experiment is the clean version of the SAME
   ~4000 test_iid images. Extra seeds (1, 2) are exported on clean splits only, to measure seed-to-seed spread.
+
+## Post-hoc exploratory analyses (added 2026-12-21 AFTER the confirmatory results were seen)
+These are not hypothesis tests and are labelled exploratory wherever reported.
+- E1 (base-rate check): mean predicted probability vs observed prevalence per split and view
+  (scripts/base_rate_check.py). Motivation: on test_shift, temperature scaling made ECE worse for
+  Atelectasis and Cardiomegaly; a prior shift is one candidate explanation.
+- E2 (Grad-CAM): qualitative maps for the most confident TP / FP / FN cases per finding on a fixed
+  600-image subset of the test_iid corruption subset (seed 0), plus the share of map mass in the outer
+  20 px border as a crude screen for attention to burned-in text markers. No claim of localisation
+  accuracy is made (NIH bounding boxes are not used).

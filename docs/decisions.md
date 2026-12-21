@@ -59,3 +59,15 @@
   size verified byte-for-byte (47,118,008 bytes).
 - Analysis code (src/analysis, scripts/analyze.py) was written and tested on synthetic logits only,
   after the protocol commit 9057824. See protocol.md "Deviations and clarifications" C1-C4.
+
+## D9 (2026-12-21) - Confirmatory results (3 seeds) and post-hoc follow-ups
+- test_iid: H1 not supported (ECE drop n.s. in 8 of 9 finding-seed cells); H2 rejected (MI detects errors
+  WORSE than confidence: 8 of 9 cells significant in the wrong direction, 1 n.s.); H3 rejected for
+  Effusion and Atelectasis (3/3 seeds wrong direction), n.s. for Cardiomegaly.
+- test_shift: MI worse than confidence in 9 of 9 cells, with larger gaps; T from cal worsens Brier for
+  Atelectasis in 3/3 seeds.
+- Corruptions (seed 0): AUROC falls with severity everywhere (noise worst: Cardiomegaly to ~0.50 at sigma 40);
+  ECE changes inconsistent; mean MI rises only for Effusion under brightness and noise -> H4 partly supported.
+- Entropy of the MC mean is about equal to confidence; the deficit is specific to MI (the epistemic part).
+- Instance deleted after copying all results (session cost about $1).
+- Post-hoc exploratory analyses E1 (base rates) and E2 (Grad-CAM) logged in protocol.md.
