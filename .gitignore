@@ -16,3 +16,7 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 .vscode/
+
+# --- Upload bundles / download logs ---
+*.tar.gz
+download_failures.txt

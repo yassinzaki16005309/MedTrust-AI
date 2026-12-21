@@ -27,12 +27,13 @@ class CXRDataset(Dataset):
     does not exist (and Cardiomegaly is one of our targets).
     """
 
-    def __init__(self, cache_path, rows, labels, crop=224, train=False):
+    def __init__(self, cache_path, rows, labels, crop=224, train=False, corruption=None):
         self.cache_path = str(cache_path)
         self.rows = np.asarray(rows)
         self.labels = torch.as_tensor(np.asarray(labels), dtype=torch.float32)
         self.crop = crop
         self.train = train
+        self.corruption = corruption  # optional fn(img_uint8, cache_row) -> img_uint8, applied before cropping
         self._cache = None  # opened lazily so DataLoader workers never pickle the array
 
     def __len__(self):
@@ -44,7 +45,11 @@ class CXRDataset(Dataset):
         return self._cache
 
     def __getitem__(self, i):
-        img = torch.from_numpy(np.array(self._open()[self.rows[i]]))  # copy: (S, S) uint8
+        row = int(self.rows[i])
+        arr = np.array(self._open()[row])  # copy: (S, S) uint8
+        if self.corruption is not None:
+            arr = self.corruption(arr, row)
+        img = torch.from_numpy(arr)
         margin = img.shape[0] - self.crop
         if self.train and margin > 0:
             top, left = torch.randint(0, margin + 1, (2,)).tolist()

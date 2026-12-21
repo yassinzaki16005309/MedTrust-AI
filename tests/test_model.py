@@ -15,7 +15,10 @@ def _model():
 def test_output_shape():
     m = _model().eval()
     with torch.no_grad():
-        assert m(torch.randn(2, 3, 64, 64)).shape == (2, 3)
+        x = torch.randn(2, 3, 64, 64)
+        assert m(x).shape == (2, 3)
+        assert m.embed(x).shape == (2, 1024)
+        assert torch.allclose(m(x), m.head(m.embed(x)))
 
 
 def test_eval_is_deterministic_and_mc_mode_is_stochastic():

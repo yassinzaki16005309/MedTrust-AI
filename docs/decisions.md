@@ -41,3 +41,13 @@
 - Augmentation: random 224 crop of the cached 256 image only. NO horizontal flip (heart is on the left).
 - Images are decoded once into a uint8 .npy cache (256 px), because PNG decoding would bottleneck the GPU.
 - Checkpoint selection: best mean val AUROC. Test sets are never used for any choice.
+
+## D7 (2026-12-21) - Compute session, data source and export-first workflow
+- Brev A6000 48 GB (MassedCompute, $0.68/hr, no stop/start). Instance deleted after each session.
+- NIH bucket returned HTTP 403, so images were fetched from the Hugging Face mirror
+  alkzar90/NIH-Chest-X-ray-dataset (12 zips, 45 GB); its label/list files match ours in size.
+  Mirror provenance goes in the report. All 112,120 images were found and cached at 256 px.
+- Raw logits (deterministic + K MC-dropout passes) are exported on the GPU once, so all analysis
+  (temperature scaling, ECE, uncertainty, risk-coverage, bootstrap) runs free on a laptop CPU.
+- Corruption severities are frozen in docs/protocol.md before any result exists.
+- Observation: some images carry burned-in markers (e.g. "AP PORTABLE"): shortcut risk for Grad-CAM/analysis.

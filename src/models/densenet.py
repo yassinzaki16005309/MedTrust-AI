@@ -20,10 +20,13 @@ class MedDenseNet(nn.Module):
         self.features = net.features                      # ends with BatchNorm (norm5)
         self.head = nn.Sequential(nn.Dropout(head_drop), nn.Linear(1024, n_outputs))
 
-    def forward(self, x):
+    def embed(self, x):
+        """Pooled 1024-d features (everything before the dropout + linear head)."""
         f = F.relu(self.features(x))
-        f = F.adaptive_avg_pool2d(f, 1).flatten(1)
-        return self.head(f)
+        return F.adaptive_avg_pool2d(f, 1).flatten(1)
+
+    def forward(self, x):
+        return self.head(self.embed(x))
 
     def enable_mc_dropout(self):
         """Eval mode (BatchNorm uses running statistics) but dropout stays ACTIVE.
